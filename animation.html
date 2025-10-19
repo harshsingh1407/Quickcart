@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="shortcut icon" href="./image/icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:#ff80bf;
+    font-family: 'Arial', sans-serif;
+}
+
+.intro {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    z-index: 1;
+}
+
+#title {
+    font-size: 4em;
+    color:#a97afb;
+    opacity: 0;
+    animation: fadeInTitle 2s ease forwards, slideUp 1s ease forwards;
+    animation-delay: 1s;
+}
+
+#tagline {
+    font-size: 1.5em;
+    color: rgb(255, 238, 0);
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeInTagline 1.5s ease forwards;
+    animation-delay: 3s;
+}
+
+@keyframes fadeInTitle {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); }
+    to { transform: translateY(0); }
+}
+
+@keyframes fadeInTagline {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #e66689 2px, transparent 1px);
+    background-size: 20px 20px;
+    animation: moveParticles 30s linear infinite;
+}
+
+@keyframes moveParticles {
+    from { background-position: 0 0; }
+    to { background-position: 100px 100px; }
+}
+
+    </style>
+</head>
+<body>
+    <div class="intro">
+        <div class="particles"></div>
+        <h1 id="title">QuickCart</h1>
+        <p id="tagline">Your fast and easy shopping solution!</p>
+    </div>
+    <script>
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 6000); // Adjust for animation length
+        document.addEventListener("DOMContentLoaded", () => {
+    // Fade out intro and transition to the main content
+    setTimeout(() => {
+        document.querySelector(".intro").style.opacity = "0";
+        document.querySelector(".intro").style.transition = "opacity 1s ease";
+    }, 5000);  // Adjust timing as needed
+
+    // Optional: Redirect to the main page or show main content after fade-out
+    setTimeout(() => {
+        document.querySelector(".intro").style.display = "none";
+        // Add code here to load the main page content if needed
+    }, 6000);
+});
+    </script>
+</body>
+</html>
